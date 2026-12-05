@@ -1,0 +1,11 @@
+services:
+  terre-perdute:
+    build: .
+    ports:
+      - "8080:3000"
+    restart: unless-stopped
+    # Quando metterai un reverse proxy (Traefik) davanti, attiva TRUST_PROXY: senza, tutti gli utenti
+    # sembrano avere l'IP del proxy e i limiti per IP dell'app si applicano a tutti insieme.
+    # environment:
+    #   TRUST_PROXY: "1"
+    #   ALLOWED_ORIGINS: "https://gioco.tuodominio.it"   # facoltativo
